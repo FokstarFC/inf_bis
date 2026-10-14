@@ -1,0 +1,9 @@
+digraph ClassDiagram {
+    fontname="Helvetica,Arial,sans-serif"
+    node [fontname="Helvetica,Arial,sans-serif", shape=record]
+    edge [fontname="Helvetica,Arial,sans-serif"]
+
+    TimesheetAnalyzer [
+        label = "{TimesheetAnalyzer|+ parseHours(line : String) : int[]\l+ total(hours : int[]) : int\l+ average(hours : int[]) : double\l+ overtimeDays(hours : int[]) : int\l+ weeklyOvertime(hours : int[]) : int\l+ addWorkingDaysCount(hours : int[]) : int\l}"
+    ]
+}
