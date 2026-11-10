@@ -1,0 +1,6 @@
+productId; name; price; quantity; expected
+M01; Monitor 27; 32990; 2; OK:qty=2
+K01; Keyboard; 4490; 3; OK:qty=3
+M01; Monitor 27; 32990; 1; REJECT:duplicate_forbidden
+X01; Broken; -100; 1; SKIP:price_invalid
+L01; Lamp; 1000; 1; OK:qty=1

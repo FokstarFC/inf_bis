@@ -1,0 +1,17 @@
+digraph ClassDiagram {
+    fontname="Arial"
+    node [fontname="Arial", fontsize=10, shape=record]
+
+    OrderService [label="{OrderService||+ createOrder(Employee) : Order}"]
+    Order [label="{Order|- employee : Employee\n- items : List\<OrderItem\>\n- status : OrderStatus|+ addProduct(Product, int) : void\n+ removeProduct(String) : void\n+ total() : double\n+ confirm() : void\n+ addPositionCount() : int}"]
+    OrderItem [label="{OrderItem|- product : Product\n- quantity : int|+ increase(int) : void\n+ getLineTotal() : double}"]
+    Product [label="{Product|- id : String\n- name : String\n- price : double|+ getId() : String\n+ getName() : String\n+ getPrice() : double}"]
+    Employee [label="{«record»\nEmployee|- id : String\n- fullName : String|}"]
+    OrderStatus [label="{«enum»\nOrderStatus|DRAFT\nCONFIRMED}"]
+
+    OrderService -> Order [label="uses", style=dashed]
+    Order -> Employee [label="1"]
+    Order -> OrderItem [label="1..*"]
+    OrderItem -> Product [label="1"]
+    Order -> OrderStatus [label="1"]
+}

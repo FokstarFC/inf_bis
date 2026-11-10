@@ -1,0 +1,12 @@
+digraph ClassDiagram {
+    fontname="Arial"
+    node [fontname="Arial", fontsize=10, shape=record]
+
+    ApprovalRouter [label="{ApprovalRouter|+ FINANCE_LIMIT : long = 500000L\n|+ route(amount: long, urgent: boolean, risk: RiskLevel, containsPersonalData: boolean) : ApprovalRoute\n+ addStandardEligibility(amount: long, urgent: boolean, risk: RiskLevel, containsPersonalData: boolean) : boolean}"]
+    
+    ApprovalRoute [label="{«enum»\nApprovalRoute|STANDARD\nFAST_TRACK\nFINANCE_REVIEW\nDIRECTOR_REVIEW\nSECURITY_REVIEW}"]
+    RiskLevel [label="{«enum»\nRiskLevel|LOW\nMEDIUM\nHIGH}"]
+
+    ApprovalRouter -> ApprovalRoute [label="returns", style=dashed]
+    ApprovalRouter -> RiskLevel [label="uses", style=dashed]
+}
