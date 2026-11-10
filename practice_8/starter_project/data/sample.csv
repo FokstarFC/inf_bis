@@ -1,0 +1,20 @@
+id;start;end;action;expected
+# === Корректные заявки (даты в будущем с учётом Варианта 4) ===
+T-01;2027-10-10;2027-10-12;SUBMIT;OK:status=SUBMITTED
+T-02;2027-10-15;2027-10-20;SUBMIT;OK:status=SUBMITTED
+T-03;2027-11-01;2027-11-05;SUBMIT;OK:status=SUBMITTED
+# === Ошибка конструктора: start > end ===
+T-04;2027-10-12;2027-10-10;SUBMIT;SKIP:start must be <= end
+# === Ошибка конструктора: id пустой ===
+;2027-10-10;2027-10-12;SUBMIT;SKIP:id is null or blank
+# === Различные действия из DRAFT ===
+T-05;2027-10-10;2027-10-12;SUBMIT;OK:status=SUBMITTED
+T-06;2027-10-10;2027-10-12;APPROVE;ERROR:IllegalStateException
+T-07;2027-10-10;2027-10-12;REJECT;ERROR:IllegalStateException
+T-08;2027-10-10;2027-10-12;CANCEL;OK:status=CANCELLED
+T-09;2027-10-10;2027-10-12;COMPLETE;ERROR:IllegalStateException
+# === Специфика Варианта 4: R2 start и end должны быть в будущем ===
+T-V4-01;2025-01-10;2025-01-12;SUBMIT;SKIP:start and end must be in the future
+T-V4-02;2026-05-10;2026-05-12;SUBMIT;SKIP:start and end must be in the future
+T-V4-03;2027-12-01;2027-12-10;SUBMIT;OK:status=SUBMITTED
+T-V4-04;2027-12-01;2027-12-10;CANCEL;OK:status=CANCELLED
