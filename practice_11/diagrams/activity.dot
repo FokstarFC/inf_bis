@@ -1,0 +1,38 @@
+digraph ActivityDiagramPR11 {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.4, dpi=220];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#2F5597", fillcolor="#EAF2F8", margin="0.16,0.10"];
+    edge [fontname="Arial", fontsize=10, color="#555555"];
+
+    start [label="Начало", shape=oval, fillcolor="#E2F0D9", color="#548235"];
+    end [label="Завершение", shape=oval, fillcolor="#FCE4D6", color="#C65911"];
+
+    n1 [label="Открыть файл CSV\n(Files.newBufferedReader в try-with-resources)", shape=parallelogram, fillcolor="#E4DFEC", color="#7030A0"];
+    n2 [label="Файл\nсуществует?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+    n3 [label="Прочитать заголовок\nи пропустить (R1)", fillcolor="#EAF2F8", color="#2F5597"];
+    n4 [label="Прочитать следующую строку\n(игнорировать пустые и #)", fillcolor="#EAF2F8", color="#2F5597"];
+    n5 [label="Есть ещё\nстроки?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+    n6 [label="Разобрать строку CSV (R2):\nразделить по ';', проверить 4 поля\n(inn;name;email;birthDate) -> ClientDraft", fillcolor="#D9E1F2", color="#2F5597"];
+    n7 [label="Проверить поля в ClientValidator:\nИНН 10/12 цифр (R3), email с @ (R4),\nbirthDate ГГГГ-ММ-ДД и addAgeCategory (Вариант 4)", fillcolor="#D9E1F2", color="#2F5597"];
+    n8 [label="Строка корректна\nи ИНН уникален (R8)?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+    n9 [label="Сохранить Client в ClientRepository\nи увеличить счётчик accepted", fillcolor="#E2F0D9", color="#548235"];
+    n10 [label="Записать ошибку в ImportResult.errors:\nномер строки + причина (R5),\nпродолжить цикл (R6)", fillcolor="#FCE4D6", color="#C65911"];
+    n11 [label="Сформировать и вернуть ImportResult\n(accepted, rejected, errors)", fillcolor="#E2F0D9", color="#548235"];
+    n12 [label="Выбросить IOException (R7):\nошибка открытия файла", fillcolor="#F4CCCC", color="#C00000"];
+
+    start -> n1;
+    n1 -> n2;
+    n2 -> n3 [label="да"];
+    n2 -> n12 [label="нет"];
+    n3 -> n4;
+    n4 -> n5;
+    n5 -> n6 [label="да"];
+    n5 -> n11 [label="нет"];
+    n6 -> n7;
+    n7 -> n8;
+    n8 -> n9 [label="да"];
+    n8 -> n10 [label="нет"];
+    n9 -> n4 [label="следующая строка"];
+    n10 -> n4 [label="back-edge (R6)"];
+    n11 -> end;
+    n12 -> end;
+}

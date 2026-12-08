@@ -1,0 +1,28 @@
+digraph ActivityDiagramPR12 {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.42, dpi=240];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#2F5597", fillcolor="#EAF2F8", margin="0.18,0.11"];
+    edge [fontname="Arial", fontsize=10, color="#555555"];
+
+    start [label="Начало", shape=oval, fillcolor="#E2F0D9", color="#548235"];
+    end [label="Завершение", shape=oval, fillcolor="#FCE4D6", color="#C65911"];
+
+    n1 [label="Получить коллекцию продаж List<Sale>\n(исходная коллекция не изменяется, R1)", shape=parallelogram, fillcolor="#E4DFEC", color="#7030A0"];
+    n2 [label="Сформировать поток данных\n(sales.stream())", fillcolor="#EAF2F8", color="#2F5597"];
+    n3 [label="Отфильтровать продажи по условию задачи:\nоставить сделки с amount >= min\n(порог 200000 по Варианту 4, граница включена)", fillcolor="#D9E1F2", color="#2F5597"];
+    n4 [label="Упорядочить или преобразовать поток:\nsorted с Comparator (убывание amount,\nпри равенстве — manager, R3) / groupingBy (R4)", fillcolor="#D9E1F2", color="#2F5597"];
+    n5 [label="Выполнить терминальную операцию (без forEach, R5):\nlimit + collect(toList) / max -> Optional<Sale> /\nbestManager -> Optional<String> / average", fillcolor="#D9E1F2", color="#2F5597"];
+    n6 [label="Результат\nнайден?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+    n7 [label="Вернуть новый результат\n(List, Map, Optional<Sale>, Optional<String>, double)", fillcolor="#E2F0D9", color="#548235"];
+    n8 [label="Вернуть безопасное пустое значение:\nOptional.empty (R2), пустой List/Map или 0.0", fillcolor="#FCE4D6", color="#C65911"];
+
+    start -> n1;
+    n1 -> n2;
+    n2 -> n3;
+    n3 -> n4;
+    n4 -> n5;
+    n5 -> n6;
+    n6 -> n7 [label="да"];
+    n6 -> n8 [label="нет"];
+    n7 -> end;
+    n8 -> end;
+}

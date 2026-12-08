@@ -1,0 +1,18 @@
+code;name;category;quantity;expected
+# === Корректные позиции ===
+NB-01;Notebook;COMPUTER;12;OK:qty=12
+MN-01;Monitor;DISPLAY;7;OK:qty=7
+KB-01;Keyboard;PERIPHERAL;20;OK:qty=20
+SW-01;Switch;NETWORK;5;OK:qty=5
+# === Дубликат кода (правило R1) ===
+NB-01;Notebook Pro;COMPUTER;3;SKIP:code already exists
+# === Ошибка: quantity < 0 (правило R7) ===
+XX-01;Broken;COMPUTER;-5;SKIP:quantity < 0
+# === Ошибка: неизвестная категория (правило R4) ===
+YY-01;Unknown;UNKNOWN;10;SKIP:category not found
+# === Граничные значения ===
+ZP-01;Zero Item;PERIPHERAL;0;OK:qty=0
+# === Позиции по Варианту 4 (тестирование резерва 10 и суммирования остатков) ===
+SR-01;Server Blade;COMPUTER;15;OK:qty=15
+RT-01;Router Core;NETWORK;10;OK:qty=10
+MS-01;Mouse Optical;PERIPHERAL;25;OK:qty=25

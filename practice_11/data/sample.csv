@@ -1,0 +1,23 @@
+inn;name;email;birthDate;expected
+# === Базовые корректные записи ===
+7701234567;Alpha LLC;office@alpha.ru;1995-05-14;OK
+781234567890;Beta Inc;info@beta.com;1988-11-02;OK
+9876543210;Сидоров Пётр;petr@example.com;1975-03-20;OK
+
+# === Ошибки правил R2, R3, R4, R8 ===
+12345678901;Короткий ИНН;short@example.com;1990-01-10;ERR:inn
+12345abc90;Буквы ИНН;letters@example.com;1990-01-10;ERR:inn
+7700000000;No Mail;wrongmail;1990-01-10;ERR:email
+7700000001;Пустой Email;@example.com;1990-01-10;ERR:email
+7701234567;Дубль ИНН;dup@alpha.ru;1995-05-14;ERR:duplicate
+7701234568;Только Два Поля;ERR:fields
+
+# === Продолжение импорта после ошибок (R6) ===
+5555555555;После Ошибки;after@example.com;1992-07-18;OK
+
+# === Строки индивидуального Варианта 4 (поле birthDate в формате ГГГГ-ММ-ДД) ===
+1122334455;Клиент Дата ОК;ok@date.ru;2000-02-29;OK
+1122334456;Неверный Формат Даты;badfmt@date.ru;15.05.1995;ERR:birthDate
+1122334457;Несуществующая Дата;badcal@date.ru;2001-02-30;ERR:birthDate
+1122334458;Пустая Дата;empty@date.ru;;ERR:birthDate
+1122334459;Дата в Будущем;future@date.ru;2099-01-01;ERR:birthDate

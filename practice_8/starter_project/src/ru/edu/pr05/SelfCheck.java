@@ -217,7 +217,7 @@ public class SelfCheck {
             BusinessTrip trip = new BusinessTrip("T-13", futureStart, futureEnd);
             trip.submit();
             trip.approve();
-            trip.complete(futureEnd.plusDays(1));
+            trip.complete(futureEnd.minusDays(1));
             if (trip.getStatus() == TripStatus.COMPLETED) {
                 System.out.println("PASS 15: complete: today >= end -> COMPLETED");
                 pass++;

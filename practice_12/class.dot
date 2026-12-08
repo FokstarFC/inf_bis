@@ -1,0 +1,15 @@
+digraph ClassDiagramPR12 {
+    graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.45, ranksep=0.55, dpi=240];
+    node [shape=record, style="filled", fontname="Arial", fontsize=11, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=10, color="#555555"];
+
+    sc [label="{SelfCheck\n(Тестовый раннер и консоль)||+ main(String[]) : void\l- runDataDrivenTests(SalesAnalyticsService) : void\l- runInteractiveMode() : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    svc [label="{SalesAnalyticsService\n(Аналитический сервис, Stream API, R1-R5)|+ LARGE_SALE_THRESHOLD : double = 200000.0\l|+ topSales(List\<Sale\>, double, int) : List\<Sale\>\l+ topSales(List\<Sale\>, int) : List\<Sale\>\l+ maxSale(List\<Sale\>) : Optional\<Sale\>\l+ totalsByManager(List\<Sale\>) : Map\<String, Double\>\l+ averageByRegion(List\<Sale\>, String) : double\l+ bestManager(List\<Sale\>) : Optional\<String\>\l}"];
+
+    sale [label="{«record»\nSale\n(Иммутабельная запись о продаже)|- id : String\l- manager : String\l- region : String\l- amount : double\l|+ id() : String\l+ manager() : String\l+ region() : String\l+ amount() : double\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    sc -> svc [label="tests / calls", style=dashed, arrowhead=open];
+    sc -> sale [label="loads from CSV", style=dashed, arrowhead=open];
+    svc -> sale [label="processes 0..* (read-only, R1)", style=dashed, arrowhead=open];
+}

@@ -1,0 +1,19 @@
+digraph ClassDiagramPR14 {
+    graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.45, ranksep=0.5, dpi=240];
+    node [shape=record, style="filled", fontname="Arial", fontsize=11, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=10, color="#555555"];
+
+    test [label="{BonusCalculatorTest\n(JUnit 5 тесты, R1-R5, Вариант 4)||+ basicHighKpiBonusCalculation() : void\l+ rateCompositionTest() : void\l+ ratingFiveAddsFivePercentBonus() : void\l+ yearsBoundaryFiveVsSix() : void\l+ negativeSalaryMustBeRejected() : void\l+ negativeKpiMustBeRejected() : void\l+ kpiAboveMaximumMustBeRejected() : void\l+ ratingBelow/AboveMustBeRejected() : void\l+ negativeYearsMustBeRejected() : void\l+ boundaryAtNinetyPercent() : void\l+ kpiBoundaryParameterized(double, double) : void\l+ addKpiBoundaryTest(double boundary) : void\l+ kpiBoundaryVariantTest() : void\l}"];
+
+    sc [label="{SelfCheck\n(Раннер без Maven + CSV + Interactive)||+ main(String[]) : void\l+ addKpiBoundaryTest(double) : boolean\l- runDataDrivenTests() : void\l- runInteractiveMode() : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    calc [label="{BonusCalculator\n(Сервис расчёта премии)|+ HIGH_KPI_BOUNDARY : double = 90.0\l|+ calculate(EmployeePerformance) : double\l}"];
+
+    perf [label="{«record»\nEmployeePerformance\n(Показатели сотрудника)|- salary : double\l- kpiPercent : double\l- rating : int\l- years : int\l|+ salary() : double\l+ kpiPercent() : double\l+ rating() : int\l+ years() : int\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    test -> calc [label="tests (JUnit 5)", style=dashed, arrowhead=open];
+    test -> perf [label="creates", style=dashed, arrowhead=open];
+    sc -> calc [label="checks", style=dashed, arrowhead=open];
+    sc -> perf [label="loads / creates", style=dashed, arrowhead=open];
+    calc -> perf [label="uses", style=dashed, arrowhead=open];
+}

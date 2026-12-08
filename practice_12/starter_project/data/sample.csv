@@ -1,0 +1,16 @@
+id;manager;region;amount;expected
+# === Базовые и расширенные продажи ===
+S1;Ivanov;Moscow;150000;REGULAR
+S2;Petrova;SPb;92000;REGULAR
+S3;Ivanov;Moscow;240000;LARGE
+S4;Lee;Kazan;45000;REGULAR
+S5;Petrova;SPb;180000;REGULAR
+S6;Ivanov;Kazan;75000;REGULAR
+S7;Lee;Moscow;310000;LARGE
+S8;Petrova;Kazan;60000;REGULAR
+
+# === Строки индивидуального Варианта 4 (порог «очень крупной» сделки 200000) ===
+S9;Sidorov;Moscow;200000;LARGE
+S10;Sidorov;SPb;199999;REGULAR
+S11;Ivanov;SPb;250000;LARGE
+S12;Lee;Kazan;30000;REGULAR

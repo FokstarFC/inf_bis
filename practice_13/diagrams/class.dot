@@ -1,0 +1,19 @@
+digraph ClassDiagramPR13 {
+    graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.45, ranksep=0.5, dpi=240];
+    node [shape=record, style="filled", fontname="Arial", fontsize=11, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=10, color="#555555"];
+
+    sc [label="{SelfCheck\n(Тестовый раннер и консоль)||+ main(String[]) : void\l- runDataDrivenTests() : void\l- processCsvFile(Path, boolean) : void\l- runInteractiveMode() : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    svc [label="{BookingService\n(Бизнес-логика бронирования, R1-R5, Вариант 4)|+ MIN_DURATION : Duration = 20 min\l+ MAX_DURATION : Duration = 8 hours\l- repo : BookingRepository\l|+ BookingService(BookingRepository)\l+ book(String, String, LocalDateTime, LocalDateTime, LocalDateTime) : Booking\l+ isAvailable(String, LocalDateTime, LocalDateTime) : boolean\l~ overlaps(Booking, LocalDateTime, LocalDateTime) : boolean\l+ addFreeSlots(String, LocalDate, Duration) : List\<String\>\l}"];
+
+    repo [label="{BookingRepository\n(Хранилище бронирований)|- data : List\<Booking\>\l|+ save(Booking) : void\l+ findByRoom(String) : List\<Booking\>\l}"];
+
+    b [label="{«record»\nBooking\n(Иммутабельное бронирование)|- id : String\l- roomId : String\l- start : LocalDateTime\l- end : LocalDateTime\l|+ id() : String\l+ roomId() : String\l+ start() : LocalDateTime\l+ end() : LocalDateTime\l+ duration() : Duration\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    sc -> svc [label="tests / calls", style=dashed, arrowhead=open];
+    sc -> repo [label="creates", style=dashed, arrowhead=open];
+    svc -> repo [label="1", arrowtail=odiamond, dir=both];
+    svc -> b [label="creates / checks", style=dashed, arrowhead=open];
+    repo -> b [label="0..*", arrowtail=odiamond, dir=both];
+}

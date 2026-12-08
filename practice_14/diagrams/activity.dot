@@ -1,0 +1,31 @@
+digraph ActivityDiagramPR14 {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.4, dpi=220];
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#2F5597", fillcolor="#EAF2F8", margin="0.16,0.10"];
+    edge [fontname="Arial", fontsize=10, color="#555555"];
+
+    start [label="Начало", shape=oval, fillcolor="#E2F0D9", color="#548235"];
+    end [label="Завершение", shape=oval, fillcolor="#FCE4D6", color="#C65911"];
+
+    n1 [label="Прочитать бизнес-правила R1-R5\nи исходный дефектный код BonusCalculator", fillcolor="#EAF2F8", color="#2F5597"];
+    n2 [label="Выделить граничные случаи:\nKPI 89.99 / 90.00 (R3, Вариант 4),\nsalary -1/0, KPI -1/101 (R2),\nrating 0/1/5/6, years -1/0/5/6", fillcolor="#D9E1F2", color="#2F5597"];
+    n2v [label="Подготовить проверку Варианта 4:\nновая граница KPI >= 90 (Часть А)\nи addKpiBoundaryTest(boundary) (Часть Б)", fillcolor="#D9E1F2", color="#2F5597"];
+    n3 [label="Написать независимый тест (R4, R5)\nв BonusCalculatorTest (этап Red)", fillcolor="#EAF2F8", color="#2F5597"];
+    n4 [label="Тест падает\nожидаемо (Red)?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+    n5 [label="Исправить минимальный участок\nреализации в BonusCalculator (этап Green)", fillcolor="#E2F0D9", color="#548235"];
+    n6 [label="Запустить весь набор тестов\n(mvn test / SelfCheck — регрессия)", fillcolor="#EAF2F8", color="#2F5597"];
+    n7 [label="Все тесты зелёные\nи все правила покрыты?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+    n8 [label="Перейти к следующему случаю /\nвыполнить рефакторинг (Refactor)", fillcolor="#EAF2F8", color="#2F5597"];
+
+    start -> n1;
+    n1 -> n2;
+    n2 -> n2v;
+    n2v -> n3;
+    n3 -> n4;
+    n4 -> n5 [label="да (дефект воспроизведён)"];
+    n4 -> n3 [label="нет (усилить тест, back-edge)"];
+    n5 -> n6;
+    n6 -> n7;
+    n7 -> end [label="да"];
+    n7 -> n8 [label="нет (есть ещё случаи)"];
+    n8 -> n3 [label="back-edge"];
+}

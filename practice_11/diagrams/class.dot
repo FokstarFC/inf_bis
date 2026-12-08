@@ -1,0 +1,35 @@
+digraph ClassDiagramPR11 {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.4, ranksep=0.5, dpi=220];
+    node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=9, color="#555555"];
+
+    imp [label="{ClientImporter\n(Координатор импорта)|- parser : ClientCsvParser\l- validator : ClientValidator\l- repository : ClientRepository\l|+ ClientImporter(ClientRepository)\l+ importFile(Path) : ImportResult\l- joinMessages(List\<String\>) : String\l}"];
+
+    parser [label="{ClientCsvParser\n(Разбор CSV, R2)||+ parse(String line, int lineNumber) : ClientDraft\l// split(\";\", -1), проверка 4 полей (Вариант 4)\l}"];
+
+    val [label="{ClientValidator\n(Валидация, R3, R4, Вариант 4)||+ validate(ClientDraft) : List\<String\>\l+ addAgeCategory(String birthDate) : String\l+ isValidBirthDate(String birthDate) : boolean\l- isOnlyDigits(String) : boolean\l}"];
+
+    repo [label="{ClientRepository\n(Хранилище, R8)|- data : Map\<String, Client\>\l|+ save(Client) : void\l+ findByInn(String) : Client\l+ size() : int\l+ findAll() : List\<Client\>\l}"];
+
+    client [label="{«record»\nClient|- inn : String\l- name : String\l- email : String\l- birthDate : String\l|+ inn() : String\l+ name() : String\l+ email() : String\l+ birthDate() : String\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    draft [label="{«record»\nClientDraft|- inn : String\l- name : String\l- email : String\l- birthDate : String\l|+ inn() : String\l+ name() : String\l+ email() : String\l+ birthDate() : String\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    res [label="{ImportResult|- accepted : int\l- errors : List\<ImportError\>\l|+ addAccepted() : void\l+ addError(ImportError) : void\l+ accepted() : int\l+ rejected() : int\l+ errors() : List\<ImportError\>\l}"];
+
+    err [label="{«record»\nImportError|- lineNumber : int\l- message : String\l|+ lineNumber() : int\l+ message() : String\l+ toString() : String\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    sc [label="{SelfCheck\n(Тестовый раннер и консоль)||+ main(String[]) : void\l- runDataDrivenTests() : void\l- runInteractiveMode() : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    imp -> parser [label="1", arrowtail=odiamond, dir=both];
+    imp -> val [label="1", arrowtail=odiamond, dir=both];
+    imp -> repo [label="1", arrowtail=odiamond, dir=both];
+    imp -> res [label="returns", style=dashed, arrowhead=open];
+    parser -> draft [label="creates", style=dashed, arrowhead=open];
+    val -> draft [label="validates", style=dashed, arrowhead=open];
+    repo -> client [label="stores 0..*", arrowtail=odiamond, dir=both];
+    res -> err [label="contains 0..*", arrowtail=odiamond, dir=both];
+    sc -> imp [label="tests", style=dashed, arrowhead=open];
+    sc -> parser [label="tests", style=dashed, arrowhead=open];
+    sc -> val [label="tests", style=dashed, arrowhead=open];
+}

@@ -1,0 +1,34 @@
+digraph ClassDiagram {
+    graph [rankdir=TB, bgcolor="white", pad=0.3, nodesep=0.35, ranksep=0.45, dpi=220];
+    node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+    edge [fontname="Arial", fontsize=9, color="#555555"];
+
+    p [label="{«interface»\nDeliveryPolicy\n(Единый контракт доставки)||+ supports(DeliveryRequest) : boolean\l+ calculateCost(DeliveryRequest) : double\l}"];
+
+    std [label="{StandardCourierPolicy\n(Стандартный курьер)||+ supports(DeliveryRequest) : boolean\l+ calculateCost(DeliveryRequest) : double\l// R6: вес \<= 20 кг\l// max(500, dist*50)\l}"];
+
+    exp [label="{ExpressPolicy\n(Экспресс-доставка)|- BASE_COST : double = 1500.0\l|+ supports(DeliveryRequest) : boolean\l+ calculateCost(DeliveryRequest) : double\l// Вариант 4 (Часть А): max(1500, dist*100) + order*0.01\l// вес \<= 10 кг\l}"];
+
+    pick [label="{PickupPolicy\n(Самовывоз)||+ supports(DeliveryRequest) : boolean\l+ calculateCost(DeliveryRequest) : double\l// R5: supports=true, cost=0.0\l}"];
+
+    f [label="{DeliveryPolicyFactory\n(Фабрика стратегий)||+ get(DeliveryType) : DeliveryPolicy\l// R4: выбор без формул\l}"];
+
+    s [label="{DeliveryService\n(Сервис расчёта стоимости)|- factory : DeliveryPolicyFactory\l|+ calculate(DeliveryRequest) : double\l+ addExpressOnly(List\<DeliveryRequest\>) : List\<DeliveryRequest\>\l+ addExpressOnly(DeliveryService, List\<DeliveryRequest\>) : List\<DeliveryRequest\>\l}"];
+
+    req [label="{«record»\nDeliveryRequest\n(Запрос доставки)|- type : DeliveryType\l- distanceKm : double\l- weightKg : double\l- orderAmount : double\l|+ type() : DeliveryType\l+ distanceKm() : double\l+ weightKg() : double\l+ orderAmount() : double\l}"];
+
+    t [label="{«enum»\nDeliveryType||STANDARD\lEXPRESS\lPICKUP\l}", fillcolor="#FFF9E6", color="#BF9000"];
+
+    sc [label="{SelfCheck\n(Тестовый раннер и консоль)||+ main(String[]) : void\l- runDataDrivenTests(DeliveryService) : void\l- runInteractiveMode() : void\l}", fillcolor="#EAF2F8", color="#2F5597"];
+
+    std -> p [label="implements", arrowhead=empty, style=dashed];
+    exp -> p [label="implements", arrowhead=empty, style=dashed];
+    pick -> p [label="implements", arrowhead=empty, style=dashed];
+    f -> p [label="creates", style=dashed, arrowhead=open];
+    f -> t [label="uses", style=dashed, arrowhead=open];
+    s -> f [label="1", arrowhead=none, arrowtail=odiamond, dir=both];
+    s -> p [label="polymorphic call\n(R2, R8)", style=dashed, arrowhead=open];
+    req -> t [label="type 1", style=dashed, arrowhead=open];
+    sc -> s [label="tests", style=dashed, arrowhead=open];
+    sc -> req [label="creates", style=dashed, arrowhead=open];
+}
